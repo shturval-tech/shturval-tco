@@ -113,6 +113,7 @@ section { padding-block: 96px 0; scroll-margin-top: 72px; }
 .fld-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
 .fld label, .fld .lbl { font-size: 15px; font-weight: 700; }
 .fld .hint { font-size: 13px; color: var(--guide); }
+#exchange-rate-field[hidden] { display: none; }
 .num { display: flex; align-items: center; gap: var(--space-2); }
 .num input { font: inherit; font-weight: 700; font-size: 16px; color: var(--ink); background: var(--black); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; width: 100%; min-width: 0; }
 .num input:focus { border-color: var(--ink-muted); outline: none; }
@@ -664,9 +665,23 @@ html.drawer-open { overflow: hidden; }
             </div>
           </div>
           <div class="fld">
+            <span class="lbl">Валюта расчёта</span>
+            <div class="seg" data-seg="currency" role="group" aria-label="Валюта расчёта">
+              <button type="button" data-v="RUB" aria-pressed="true">Рубли ₽</button>
+              <button type="button" data-v="USD" aria-pressed="false">Доллары $</button>
+            </div>
+          </div>
+          <div class="fld" id="exchange-rate-field" hidden>
+            <div class="fld-top">
+              <label for="exchange-rate">Курс доллара</label>
+              <div class="num"><input id="exchange-rate" type="number" inputmode="decimal" min="0.01" max="1000000" step="any" aria-describedby="exchange-rate-hint"><span class="unit">₽ за $</span></div>
+            </div>
+            <span class="hint" id="exchange-rate-hint">Укажите курс для расчёта. По умолчанию – условный курс 100 ₽ за $.</span>
+          </div>
+          <div class="fld">
             <div class="fld-top">
               <label for="salary">Зарплата инженера</label>
-              <div class="num"><input id="salary" type="number" inputmode="numeric" min="50000" max="2000000" step="10000"><span class="unit">₽/мес</span></div>
+              <div class="num"><input id="salary" type="number" inputmode="numeric" min="50000" max="2000000" step="10000"><span class="unit" data-money-unit="/мес">₽/мес</span></div>
             </div>
             <input type="range" data-for="salary" min="100000" max="800000" step="10000" aria-label="Зарплата инженера">
             <span class="hint">До вычета НДФЛ. Взносы, премии и накладные посчитаем сами<a class="fn" href="#src-6" aria-label="Источник 6">6</a></span>
@@ -723,8 +738,8 @@ html.drawer-open { overflow: hidden; }
                 <h4>Штурвал: инфраструктура и обучение</h4>
                 <div class="fld"><div class="fld-top"><label for="mgmtVms">ВМ под кластер управления</label><div class="num"><input id="mgmtVms" type="number" min="0" max="50" step="1"><span class="unit">шт.</span></div></div>
                   <span class="hint">Управляющий кластер Штурвала живёт отдельно от рабочих. У своей платформы он тоже есть – после запуска</span></div>
-                <div class="fld"><div class="fld-top"><label for="vmCost">Стоимость одной ВМ в год</label><div class="num"><input id="vmCost" type="number" min="0" max="10000000" step="10000"><span class="unit">₽</span></div></div></div>
-                <div class="fld"><div class="fld-top"><label for="trainCost">Обучение работе со Штурвалом, на инженера</label><div class="num"><input id="trainCost" type="number" min="0" max="2000000" step="10000"><span class="unit">₽</span></div></div>
+                <div class="fld"><div class="fld-top"><label for="vmCost">Стоимость одной ВМ в год</label><div class="num"><input id="vmCost" type="number" min="0" max="10000000" step="10000"><span class="unit" data-money-unit="">₽</span></div></div></div>
+                <div class="fld"><div class="fld-top"><label for="trainCost">Обучение работе со Штурвалом, на инженера</label><div class="num"><input id="trainCost" type="number" min="0" max="2000000" step="10000"><span class="unit" data-money-unit="">₽</span></div></div>
                   <span class="hint">Разово в первый год для всей команды эксплуатации</span></div>
               </div>
               <div class="params-group">
@@ -739,7 +754,7 @@ html.drawer-open { overflow: hidden; }
                 <h4>Безопасность и простои</h4>
                 <div class="fld"><div class="fld-top"><label for="secFte">Команда ИБ для закрытия уязвимостей</label><div class="num"><input id="secFte" type="number" min="0" max="20" step="0.5"><span class="unit">FTE</span></div></div>
                   <span class="hint">Для своей сборки и своей платформы. В Штурвале это делает вендор. Значение – для 10 кластеров или 200 worker-узлов; с ростом пересчитываем по корню от большего из масштабов</span></div>
-                <div class="fld"><div class="fld-top"><label for="downCost">Стоимость часа простоя</label><div class="num"><input id="downCost" type="number" min="0" max="100000000" step="50000"><span class="unit">₽/ч</span></div></div>
+                <div class="fld"><div class="fld-top"><label for="downCost">Стоимость часа простоя</label><div class="num"><input id="downCost" type="number" min="0" max="100000000" step="50000"><span class="unit" data-money-unit="/ч">₽/ч</span></div></div>
                   <span class="hint">Потери бизнеса, если сервисы в Kubernetes недоступны. Поставьте 0, чтобы не учитывать<a class="fn" href="#src-10" aria-label="Источник 10">10</a></span></div>
                 <span class="hint">Часы простоя в год. Простои из-за обновлений не считаются, если кластеры не обновляются</span>
                 <div class="fld"><div class="fld-top"><label for="downDiyUpd">Простои своей сборки из-за обновлений</label><div class="num"><input id="downDiyUpd" type="number" min="0" max="1000" step="1"><span class="unit">ч</span></div></div></div>
@@ -991,6 +1006,8 @@ html.drawer-open { overflow: hidden; }
     migPd: 8, migParSh: 3, migParOther: 6,
     mgmtVms: 5, vmCost: 150000, trainCost: 100000
   };
+  var DEFAULT_EXCHANGE_RATE = 100;
+  var currency = 'RUB', exchangeRate = DEFAULT_EXCHANGE_RATE;
   var MASTERS = 3;
   var DAYS = 220;
   var INS_LIMIT = 2979000;
@@ -1178,20 +1195,20 @@ html.drawer-open { overflow: hidden; }
                infra: liveShare * infraSh, train: 0, maint: 0,
                sec: secF * costDiy, down: (devShare * downDiyH + liveShare * downShH) * S.downCost }
       };
-      var X = function (f, rate) { return f.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' FTE × ' + (rate / 1e6).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' млн ₽'; };
+      var X = function (f, rate) { return f.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' FTE × ' + fmtM(rate, 2); };
       var both = function (a, ra, b, rb, bNote) { return [a > 0 ? X(a, ra) : '', b > 0 ? X(b, rb) + (bNote || '') : ''].filter(Boolean).join(' + '); };
-      var dutyT = S.rota + ' чел. в ротации × ' + S.allowance + '% × ' + rub(costSh);
+      var dutyT = S.rota + ' чел. в ротации × ' + S.allowance + '% × ' + fmtMoney(costSh);
       var trainN = Math.max(S.minTeam, Math.ceil(fSh + uSh + tSh.extra));
       var exp = {
         sh:  { ops: X(fSh, costSh), unpl: X(uSh, costSh), topup: X(tSh.extra, costSh), duty: dutyT,
                mig: both(migShMove + migShPar * oldOps, costSh, migShPar * maintF, costDiy, ' сопровождение старой сборки'),
-               infra: S.mgmtVms + ' ВМ × ' + rub(S.vmCost), train: trainN + ' инж. × ' + rub(S.trainCost), down: pdFmt(downShH) + ' ч × ' + rub(S.downCost) },
+               infra: S.mgmtVms + ' ВМ × ' + fmtMoney(S.vmCost), train: trainN + ' инж. × ' + fmtMoney(S.trainCost), down: pdFmt(downShH) + ' ч × ' + fmtMoney(S.downCost) },
         diy: { ops: X(fDiy, costSh), unpl: X(uDiy, costSh), topup: X(tDiy.extra, costSh), duty: dutyT, build: X(buildF * buildShare, costDiy),
                mig: both(migDiyMove, costSh, migDiyPar * maintF, costDiy, ' сопровождение старой сборки'),
-               maint: X(maintF * maintShare, costDiy), sec: X(secF, costDiy), down: pdFmt(downDiyH) + ' ч × ' + rub(S.downCost) },
+               maint: X(maintF * maintShare, costDiy), sec: X(secF, costDiy), down: pdFmt(downDiyH) + ' ч × ' + fmtMoney(S.downCost) },
         own: { ops: X(devShare * fDiy + liveShare * fSh, costSh), unpl: X(devShare * uDiy + liveShare * uSh, costSh), topup: X(tOwn.extra, costSh), duty: dutyT,
-               build: X(S.ownTeam, costDiy), mig: X(migOwnFte, costSh), infra: pdFmt(liveShare) + ' года × ' + S.mgmtVms + ' ВМ × ' + rub(S.vmCost),
-               sec: X(secF, costDiy), down: pdFmt(devShare * downDiyH + liveShare * downShH) + ' ч × ' + rub(S.downCost) }
+               build: X(S.ownTeam, costDiy), mig: X(migOwnFte, costSh), infra: pdFmt(liveShare) + ' года × ' + S.mgmtVms + ' ВМ × ' + fmtMoney(S.vmCost),
+               sec: X(secF, costDiy), down: pdFmt(devShare * downDiyH + liveShare * downShH) + ' ч × ' + fmtMoney(S.downCost) }
       };
       var ftes = {
         sh: fSh + uSh + tSh.extra,
@@ -1209,15 +1226,24 @@ html.drawer-open { overflow: hidden; }
     return { sc: sc, emp: emp, empDiy: empDiy, clustersByYear: clustersByYear, npc: npc, N: N, floorSh: floorSh,
              maxNodes: Math.max.apply(null, clustersByYear) * nodesPerCluster };
   }
-  function mln(x) {
-    var v = x / 1e6, a = Math.abs(v);
-    var d = a >= 100 ? 0 : 1;
+  function currencySymbol() { return currency === 'USD' ? '$' : '₽'; }
+  function currencyFactor() { return currency === 'USD' ? exchangeRate : 1; }
+  function moneyUnit() { return (currency === 'USD' ? 'тыс. ' : 'млн ') + currencySymbol(); }
+  function scaledMoney(x, digits) {
+    var v = x / currencyFactor() / (currency === 'USD' ? 1000 : 1000000);
+    var a = Math.abs(v), d = digits === undefined ? (a >= 100 ? 0 : 1) : digits;
+    if (currency === 'USD' && a > 0 && a < 0.1) {
+      return v.toLocaleString('ru-RU', { maximumSignificantDigits: 2 });
+    }
     return v.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
-  function fmtM(x) { return mln(x) + ' млн ₽'; }
+  function fmtM(x, digits) { return scaledMoney(x, digits) + ' ' + moneyUnit(); }
   function fte(x) { return x.toLocaleString('ru-RU', { maximumFractionDigits: 1, minimumFractionDigits: 1 }); }
   function pdFmt(v) { var d = v < 1 ? 2 : 1; return v.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function rub(x) { return Math.round(x).toLocaleString('ru-RU') + ' ₽'; }
+  function fmtMoney(x) {
+    var value = currency === 'USD' ? x / exchangeRate : Math.round(x);
+    return value.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ' + currencySymbol();
+  }
   function engWord(n) { var r = Math.round(n * 10) / 10; if (r % 1) return 'инженера'; var a = r % 10, b = r % 100; return a === 1 && b !== 11 ? 'инженер' : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'инженера' : 'инженеров'); }
   function ownTermText() { var y = S.ownMonths / 12; return 'не меньше ' + (y % 1 ? S.ownMonths + ' мес.' : y + ' лет'); }
   function yearsWord(n) { return n === 1 ? 'год' : (n < 5 ? 'года' : 'лет'); }
@@ -1252,15 +1278,15 @@ html.drawer-open { overflow: hidden; }
     var hn = $('hero-num');
     if (freed > 0) {
       hn.classList.remove('neg');
-      $('hero-big').innerHTML = mln(freed) + '<small>млн ₽</small>';
-      $('hero-year').innerHTML = mln(freed / N) + '<small>млн ₽ в год</small>';
+      $('hero-big').innerHTML = scaledMoney(freed) + '<small>' + moneyUnit() + '</small>';
+      $('hero-year').innerHTML = scaledMoney(freed / N) + '<small>' + moneyUnit() + ' в год</small>';
       $('hero-year').hidden = false;
       $('hero-text').innerHTML = 'Столько своя сборка стоит дороже эксплуатации на Штурвале. Сравните эту сумму со стоимостью лицензии Штурвала – её рассчитает менеджер под ваш сценарий.';
     } else {
       hn.classList.add('neg');
       var loss = -freed;
-      $('hero-big').innerHTML = '−' + mln(loss) + '<small>млн ₽</small>';
-      $('hero-year').innerHTML = '−' + mln(loss / N) + '<small>млн ₽ в год</small>';
+      $('hero-big').innerHTML = '−' + scaledMoney(loss) + '<small>' + moneyUnit() + '</small>';
+      $('hero-year').innerHTML = '−' + scaledMoney(loss / N) + '<small>' + moneyUnit() + ' в год</small>';
       $('hero-year').hidden = false;
       var extras = sh.tot.mig > 0 && sh.tot.infra > 0 ? 'проект миграции и кластер управления Штурвала (' + fmtM(sh.tot.mig) + ' и ' + fmtM(sh.tot.infra) + ') могут стоить'
                  : sh.tot.mig > 0 ? 'проект миграции (' + fmtM(sh.tot.mig) + ') может стоить'
@@ -1271,7 +1297,7 @@ html.drawer-open { overflow: hidden; }
     }
     $('bars-cap').textContent = 'за ' + N + ' ' + yearsWord(N) + ', без лицензии Штурвала';
     $('mbar-cap').textContent = 'Высвобождается за ' + N + ' ' + yearsWord(N);
-    $('mbar-val').innerHTML = (freed < 0 ? '−' : '') + mln(Math.abs(freed)) + '<small>млн ₽ · ' + (freed < 0 ? '−' : '') + mln(Math.abs(freed) / N) + ' в год</small>';
+    $('mbar-val').innerHTML = (freed < 0 ? '−' : '') + scaledMoney(Math.abs(freed)) + '<small>' + moneyUnit() + ' · ' + (freed < 0 ? '−' : '') + scaledMoney(Math.abs(freed) / N) + ' в год</small>';
     var max = Math.max(diy.total, own.total, sh.total) || 1;
     $('bars').innerHTML = ORDER.map(function (k) {
       var s = R.sc[k];
@@ -1490,7 +1516,7 @@ html.drawer-open { overflow: hidden; }
     if (f === 'pd' || f === 'pdb') return (v < 0 ? '−' : '') + pdFmt(Math.abs(v)) + ' ч.д.';
     if (f === 'fte') return fte(v) + ' FTE';
     if (f === 'm' || f === 'sum') return fmtM(v);
-    if (f === 'rub') return rub(v);
+    if (f === 'rub') return fmtMoney(v);
     if (f === 'mo') return n2(Math.round(v * 10) / 10) + ' мес.';
     if (f === 'pct') return n2(v) + '%';
     if (f === 'x') return '×' + n2(Math.round(v * 100) / 100);
@@ -1589,16 +1615,21 @@ html.drawer-open { overflow: hidden; }
       ? 'При этих параметрах за ' + N + ' ' + yearsWord(N) + ' Штурвал не становится дешевле своей сборки.'
       : 'Накопленные затраты на Штурвале становятся меньше, чем на своей сборке, <b>' + beText + '</b>. Разница к концу периода – <b>' + fmtM(cd[N] - cs[N]) + '</b>.';
     var svg = $('cum'), W = 720, H = 280, L = 56, Rm = 150, T = 34, B = 34, pw = W - L - Rm, ph = H - T - B;
-    var maxV = Math.max(cd[N], cs[N]) || 1;
+    var factor = currencyFactor();
+    var maxV = Math.max(cd[N], cs[N]) / factor || 1;
     var raw = maxV / 4, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p;
     var step = (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p, top = Math.ceil(maxV / step) * step;
-    var x = function (i) { return L + pw * i / N; }, yv = function (v) { return T + ph * (1 - v / top); };
+    var x = function (i) { return L + pw * i / N; }, yv = function (v) { return T + ph * (1 - v / factor / top); };
     var h = '';
-    for (var v = 0; v <= top + 1; v += step) {
-      h += '<line class="' + (v === 0 ? 'ax' : 'gl') + '" x1="' + L + '" x2="' + (L + pw) + '" y1="' + yv(v).toFixed(1) + '" y2="' + yv(v).toFixed(1) + '"/>' +
-        '<text x="' + (L - 10) + '" y="' + (yv(v) + 4).toFixed(1) + '" text-anchor="end">' + (v === 0 ? '0' : mln(v)) + '</text>';
+    for (var v = 0; v <= top + step / 2; v += step) {
+      var tick = v * factor;
+      var tickLabel = currency === 'USD'
+        ? (v / 1000).toLocaleString('ru-RU', { maximumSignificantDigits: 10 })
+        : (v === 0 ? '0' : scaledMoney(tick));
+      h += '<line class="' + (v === 0 ? 'ax' : 'gl') + '" x1="' + L + '" x2="' + (L + pw) + '" y1="' + yv(tick).toFixed(1) + '" y2="' + yv(tick).toFixed(1) + '"/>' +
+        '<text x="' + (L - 10) + '" y="' + (yv(tick) + 4).toFixed(1) + '" text-anchor="end">' + tickLabel + '</text>';
     }
-    h += '<text x="' + (L - 10) + '" y="' + (T - 18) + '" text-anchor="end">млн ₽</text>';
+    h += '<text x="' + (L - 10) + '" y="' + (T - 18) + '" text-anchor="end">' + moneyUnit() + '</text>';
     for (var i = 0; i <= N; i++) h += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + (i === 0 ? 'старт' : i + '-й год') + '</text>';
     var pts = function (c) { return c.map(function (val, i) { return x(i).toFixed(1) + ',' + yv(val).toFixed(1); }).join(' '); };
     h += '<polygon class="gap" points="' + pts(cd) + ' ' + cs.map(function (val, i) { return x(i).toFixed(1) + ',' + yv(val).toFixed(1); }).reverse().join(' ') + '"/>';
@@ -1618,11 +1649,11 @@ html.drawer-open { overflow: hidden; }
     svg.innerHTML = h;
     var e = R.emp, nf = function (v) { return v.toLocaleString('ru-RU', { maximumFractionDigits: 3 }); };
     $('emp-formula').innerHTML =
-      'Оклад: ' + rub(S.salary) + ' × 12 = ' + rub(e.base) + '<br>' +
-      'С премиями: ' + rub(e.base) + ' × ' + nf(1 + S.bonus / 100) + ' = ' + rub(e.gross) + '<br>' +
-      'Взносы: 30% × ' + rub(Math.min(e.gross, INS_LIMIT)) + (e.gross > INS_LIMIT ? ' + 15,1% × ' + rub(e.gross - INS_LIMIT) : '') + ' = ' + rub(e.ins) + '<br>' +
-      'Накладные: ' + S.overhead + '% × ' + rub(e.base) + ' = ' + rub(e.over) + '<br>' +
-      'Итого в 1-й год: <b>' + rub(e.total) + '</b>' + (S.indexation ? ', дальше +' + S.indexation + '% в год' : '');
+      'Оклад: ' + fmtMoney(S.salary) + ' × 12 = ' + fmtMoney(e.base) + '<br>' +
+      'С премиями: ' + fmtMoney(e.base) + ' × ' + nf(1 + S.bonus / 100) + ' = ' + fmtMoney(e.gross) + '<br>' +
+      'Взносы: 30% × ' + fmtMoney(Math.min(e.gross, INS_LIMIT)) + (e.gross > INS_LIMIT ? ' + 15,1% × ' + fmtMoney(e.gross - INS_LIMIT) : '') + ' = ' + fmtMoney(e.ins) + '<br>' +
+      'Накладные: ' + S.overhead + '% × ' + fmtMoney(e.base) + ' = ' + fmtMoney(e.over) + '<br>' +
+      'Итого в 1-й год: <b>' + fmtMoney(e.total) + '</b>' + (S.indexation ? ', дальше +' + S.indexation + '% в год' : '');
     var d = new Date();
     $('res-meta').innerHTML = 'Расчёт от ' + d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · методика 2026.10 · <a href="#sources">источники</a>';
   }
@@ -1664,10 +1695,11 @@ html.drawer-open { overflow: hidden; }
     var lines = [
       'Своя сборка: ' + STACK[S.stack][0].toLowerCase() + '; регулярные обновления k8s и узлов: ' + (S.updates ? 'да' : 'нет') + '; системное закрытие уязвимостей: ' + (S.vulns ? 'да' : 'нет'),
       'Кластеров: ' + S.clusters + (S.clustersEnd !== S.clusters ? ' → ' + S.clustersEnd : '') + ', worker-узлов: ' + S.nodes,
-      'Горизонт: ' + R.N + ' ' + yearsWord(R.N) + ', режим ' + (S.mode === '24x7' ? '24×7' : '8×5') + ', зарплата инженера ' + rub(S.salary) + '/мес',
+      'Горизонт: ' + R.N + ' ' + yearsWord(R.N) + ', режим ' + (S.mode === '24x7' ? '24×7' : '8×5') + ', зарплата инженера ' + fmtMoney(S.salary) + '/мес',
       'Своя сборка K8s: ' + fmtM(R.sc.diy.total) + '; свой «Штурвал»: ' + fmtM(R.sc.own.total) + '; Штурвал без лицензии: ' + fmtM(R.sc.sh.total),
       'Высвобождаемый бюджет: ' + (R.sc.diy.total - R.sc.sh.total < 0 ? '−' : '') + fmtM(Math.abs(R.sc.diy.total - R.sc.sh.total))
     ];
+    if (currency === 'USD') lines.splice(3, 0, 'Курс расчёта: ' + exchangeRate.toLocaleString('ru-RU', { maximumSignificantDigits: 15 }) + ' ₽ за $');
     var MAIN = ['stack', 'updates', 'vulns', 'clusters', 'clustersEnd', 'nodes', 'years', 'mode', 'salary'];
     var d = currentDiff();
     MAIN.forEach(function (k) { delete d.params[k]; });
@@ -1717,17 +1749,50 @@ html.drawer-open { overflow: hidden; }
   var NUM_IDS = ['clusters', 'nodes', 'salary', 'clustersEnd', 'bonus', 'overhead', 'indexation', 'diyPremium',
                  'buildTeam', 'buildMonths', 'maintFte', 'automation', 'ownTeam', 'ownMonths', 'secFte', 'downCost', 'downDiyUpd', 'downDiyInc', 'downShUpd', 'downShInc', 'minTeam', 'rota', 'allowance', 'migPd', 'migParSh', 'migParOther', 'mgmtVms', 'vmCost', 'trainCost'];
   var endTouched = false;
+  var moneyFields = {};
+  ['salary', 'vmCost', 'trainCost', 'downCost'].forEach(function (id) {
+    var input = $(id);
+    moneyFields[id] = {
+      min: +input.min, max: +input.max, step: input.step,
+      unit: input.parentElement.querySelector('[data-money-unit]')
+    };
+  });
+  var salaryRange = document.querySelector('input[type="range"][data-for="salary"]');
+  var salaryRangeRub = { min: +salaryRange.min, max: +salaryRange.max, step: +salaryRange.step };
+  function inputValue(id) {
+    if (!moneyFields[id] || currency === 'RUB') return S[id];
+    var dollars = S[id] / exchangeRate;
+    return dollars >= 0.01 ? +dollars.toFixed(2) : +dollars.toPrecision(2);
+  }
+  function syncCurrency() {
+    $('exchange-rate-field').hidden = currency !== 'USD';
+    $('exchange-rate').value = exchangeRate;
+    Object.keys(moneyFields).forEach(function (id) {
+      var field = moneyFields[id], input = $(id);
+      input.min = field.min / currencyFactor();
+      input.max = field.max / currencyFactor();
+      input.step = currency === 'USD' ? 'any' : field.step;
+      if (id === 'salary') input.inputMode = currency === 'USD' ? 'decimal' : 'numeric';
+      field.unit.textContent = currencySymbol() + field.unit.dataset.moneyUnit;
+    });
+    salaryRange.min = salaryRangeRub.min / currencyFactor();
+    salaryRange.max = salaryRangeRub.max / currencyFactor();
+    salaryRange.step = salaryRangeRub.step / currencyFactor();
+  }
   function syncRange(id) {
     var r = document.querySelector('input[type="range"][data-for="' + id + '"]');
     if (!r) return;
-    r.value = Math.min(+r.max, Math.max(+r.min, S[id]));
+    var value = id === 'salary' ? S[id] / currencyFactor() : S[id];
+    r.value = Math.min(+r.max, Math.max(+r.min, value));
+    if (id === 'salary') r.setAttribute('aria-valuetext', fmtMoney(r.value * currencyFactor()) + '/мес');
     r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
   }
   function syncAll() {
-    NUM_IDS.forEach(function (id) { $(id).value = S[id]; syncRange(id); });
+    syncCurrency();
+    NUM_IDS.forEach(function (id) { $(id).value = inputValue(id); syncRange(id); });
     document.querySelectorAll('.seg').forEach(function (g) {
       var key = g.dataset.seg;
-      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === String(S[key]))); });
+      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === String(key === 'currency' ? currency : S[key]))); });
     });
     $('updates').checked = S.updates; $('vulns').checked = S.vulns;
   }
@@ -1840,7 +1905,7 @@ html.drawer-open { overflow: hidden; }
   }
   function popHtml(key) {
     var R = last, c0 = R.clustersByYear[0], workers1 = Math.max(0, S.nodes);
-    var rate = function (x) { return (x / 1e6).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' млн ₽'; };
+    var rate = function (x) { return fmtM(x, 2); };
     var row = function (name, note, diy, sh) { return '<tr><td>' + name + (note ? '<small>' + note + '</small>' : '') + '</td><td data-l="Своя сборка">' + diy + '</td><td data-l="Штурвал">' + sh + '</td></tr>'; };
     var h, rows, formula;
     if (key === 'updates') {
@@ -1916,9 +1981,12 @@ html.drawer-open { overflow: hidden; }
     if (e.key === 'Escape' && openPop) { var k = openPop; setPop(null); document.querySelector('.info-hex[data-pop="' + k + '"]').focus(); }
   });
   function setNum(id, v) {
-    var el = $(id), min = +el.min, max = +el.max;
-    v = +v; if (!isFinite(v)) return;
-    v = Math.min(max, Math.max(min, v));
+    var field = moneyFields[id];
+    var bounds = field || $(id);
+    v = +v;
+    if (!isFinite(v)) return;
+    if (field && currency === 'USD') v = +(v * exchangeRate).toPrecision(15);
+    v = Math.min(+bounds.max, Math.max(+bounds.min, v));
     S[id] = v;
     if (id === 'clusters' && !endTouched) { S.clustersEnd = v; $('clustersEnd').value = v; }
     if (id === 'clustersEnd') endTouched = true;
@@ -1928,20 +1996,36 @@ html.drawer-open { overflow: hidden; }
   NUM_IDS.forEach(function (id) {
     var el = $(id);
     el.addEventListener('input', function () { if (el.value !== '') setNum(id, el.value); });
-    el.addEventListener('change', function () { if (el.value === '') el.value = S[id]; else { setNum(id, el.value); el.value = S[id]; } });
+    el.addEventListener('change', function () {
+      if (el.value !== '') setNum(id, el.value);
+      el.value = inputValue(id);
+    });
   });
   document.querySelectorAll('input[type="range"]').forEach(function (r) {
-    r.addEventListener('input', function () { $(r.dataset.for).value = r.value; setNum(r.dataset.for, r.value); });
+    r.addEventListener('input', function () {
+      var id = r.dataset.for;
+      setNum(id, r.value);
+      $(id).value = inputValue(id);
+    });
   });
   document.querySelectorAll('.seg').forEach(function (g) {
     g.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var key = g.dataset.seg;
-      S[key] = key === 'years' ? +b.dataset.v : b.dataset.v;
+      if (key === 'currency') currency = b.dataset.v;
+      else S[key] = key === 'years' ? +b.dataset.v : b.dataset.v;
       syncAll(); render(); renderCoef();
     });
   });
-  $('reset').addEventListener('click', function () { S = clone(DEFAULTS); endTouched = false; syncAll(); render(); renderCoef(); });
+  $('exchange-rate').addEventListener('change', function () {
+    if (this.value !== '' && this.validity.valid) exchangeRate = this.valueAsNumber;
+    syncAll(); render(); renderCoef();
+  });
+  $('reset').addEventListener('click', function () {
+    S = clone(DEFAULTS); endTouched = false;
+    currency = 'RUB'; exchangeRate = DEFAULT_EXCHANGE_RATE;
+    syncAll(); render(); renderCoef();
+  });
   $('tbl').addEventListener('click', function (e) {
     var b = e.target.closest('.ex-btn'); if (!b) return;
     openDrawer(b.dataset.cat, b);
@@ -2018,6 +2102,7 @@ html.drawer-open { overflow: hidden; }
   function fmtVal(k, v) {
     if (k === 'stack') return STACK[v] ? STACK[v][0] : String(v);
     if (k === 'mode') return v === '24x7' ? '24×7' : '8×5';
+    if (moneyFields[k]) return fmtMoney(v);
     if (typeof v === 'boolean') return v ? 'да' : 'нет';
     return String(v).replace('.', ',');
   }
